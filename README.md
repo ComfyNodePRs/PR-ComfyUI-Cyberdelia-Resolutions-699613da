@@ -1,5 +1,12 @@
 # Anima Resolutions
 
+<p align="center">
+  <img src="assets/icon.png" alt="Anima Resolutions icon" width="200">
+</p>
+
+[![Tests](https://github.com/cyberdeliaAI/ComfyUI-anima-Resolutions/actions/workflows/tests.yml/badge.svg)](https://github.com/cyberdeliaAI/ComfyUI-anima-Resolutions/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 A small ComfyUI custom node pack for choosing Anima-friendly first-pass image sizes, aligning Impact Pack detailer crops, and scaling images to dimensions that are divisible by a selected multiple.
 
 It does not load a model, change sampler settings, or generate images.
