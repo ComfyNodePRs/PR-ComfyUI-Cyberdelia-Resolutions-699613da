@@ -1,12 +1,12 @@
 class AnimaResolutions:
-    """
-    A ComfyUI node for selecting Anima-friendly first-pass image resolutions.
-    """
+    """Select a first-pass image size and output its dimensions in pixels."""
 
     # Resolution mappings with all ratio options.
     RESOLUTIONS = {
         "1024": [
             "1024x1024 (1:1)",
+            "1120x896 (5:4)",
+            "896x1120 (4:5)",
             "1152x896 (9:7)",
             "896x1152 (7:9)",
             "1152x864 (4:3)",
@@ -22,6 +22,8 @@ class AnimaResolutions:
         ],
         "1280": [
             "1280x1280 (1:1)",
+            "1440x1152 (5:4)",
+            "1152x1440 (4:5)",
             "1440x1120 (9:7)",
             "1120x1440 (7:9)",
             "1472x1104 (4:3)",
@@ -35,6 +37,8 @@ class AnimaResolutions:
         ],
         "1536": [
             "1536x1536 (1:1)",
+            "1680x1344 (5:4)",
+            "1344x1680 (4:5)",
             "1728x1344 (9:7)",
             "1344x1728 (7:9)",
             "1728x1296 (4:3)",
@@ -67,7 +71,7 @@ class AnimaResolutions:
     RETURN_TYPES = ("INT", "INT", "INT")
     RETURN_NAMES = ("resolution", "width", "height")
     FUNCTION = "get_dimensions"
-    CATEGORY = "Anima/resolution"
+    CATEGORY = "Cyberdelia/Resolutions"
 
     def get_dimensions(self, resolution, ratio):
         dimensions = ratio.split(" ")[0]
@@ -81,5 +85,5 @@ NODE_CLASS_MAPPINGS = {
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "AnimaResolutions": "Anima Resolutions",
+    "AnimaResolutions": "Cyberdelia Resolutions",
 }

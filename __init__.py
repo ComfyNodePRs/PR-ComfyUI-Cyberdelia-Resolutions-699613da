@@ -1,4 +1,4 @@
-"""comfyui-anima-resolutions - Cyberdelia."""
+"""Cyberdelia Resolutions for ComfyUI."""
 
 from .anima_alignment_nodes import (
     NODE_CLASS_MAPPINGS as _alignment_classes,
@@ -9,6 +9,7 @@ from .anima_resolutions import (
     NODE_DISPLAY_NAME_MAPPINGS as _resolution_names,
 )
 
+# Keep the original Anima node IDs so saved workflows still load.
 NODE_CLASS_MAPPINGS = {**_resolution_classes, **_alignment_classes}
 NODE_DISPLAY_NAME_MAPPINGS = {**_resolution_names, **_alignment_names}
 

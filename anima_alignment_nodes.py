@@ -1,6 +1,7 @@
-"""Alignment and image-scaling nodes for Anima workflows."""
+"""Detailer alignment and image scaling for Cyberdelia Resolutions."""
 
 from functools import lru_cache
+
 
 def _round_up(value, multiple):
     if multiple <= 1:
@@ -15,7 +16,7 @@ def _build_hook_class():
         from impact.hooks import DetailerHook
     except ImportError as exc:
         raise RuntimeError(
-            "Anima Detailer Align Hook requires ComfyUI Impact Pack. "
+            "Cyberdelia Detailer Align Hook requires ComfyUI Impact Pack. "
             "Install or update Impact Pack, restart ComfyUI, and try again."
         ) from exc
 
@@ -37,7 +38,7 @@ class AnimaDetailerAlignHook:
 
     DESCRIPTION = (
         "Rounds Impact Pack detailer sampling sizes up to the selected multiple. "
-        "Use 32 for Anima workflows."
+        "Choose the alignment required by your model, or select 'none' to disable it."
     )
 
     @classmethod
@@ -51,7 +52,7 @@ class AnimaDetailerAlignHook:
     RETURN_TYPES = ("DETAILER_HOOK",)
     RETURN_NAMES = ("detailer_hook",)
     FUNCTION = "build"
-    CATEGORY = "Anima/Detailer"
+    CATEGORY = "Cyberdelia/Resolutions"
 
     def build(self, alignment):
         multiple = 1 if alignment == "none" else int(alignment)
@@ -85,7 +86,7 @@ class AnimaImageScaleByMultiple:
     RETURN_TYPES = ("IMAGE", "INT", "INT", "FLOAT")
     RETURN_NAMES = ("image", "width", "height", "applied_scale")
     FUNCTION = "scale"
-    CATEGORY = "Anima/Image"
+    CATEGORY = "Cyberdelia/Resolutions"
 
     def scale(self, image, scale_by, upscale_method, multiple, max_long_edge):
         from comfy.utils import common_upscale
@@ -126,6 +127,6 @@ NODE_CLASS_MAPPINGS = {
     "AnimaImageScaleByMultiple": AnimaImageScaleByMultiple,
 }
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "AnimaDetailerAlignHook": "Anima Detailer Align Hook",
-    "AnimaImageScaleByMultiple": "Anima Image Scale By Multiple",
+    "AnimaDetailerAlignHook": "Cyberdelia Detailer Align Hook",
+    "AnimaImageScaleByMultiple": "Cyberdelia Image Scale By Multiple",
 }

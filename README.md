@@ -1,46 +1,47 @@
-# Anima Resolutions
+# Cyberdelia Resolutions
 
 <p align="center">
-  <img src="assets/icon.png" alt="Anima Resolutions icon" width="200">
+  <img src="assets/icon.png" alt="Cyberdelia Resolutions icon" width="200">
 </p>
 
-[![Tests](https://github.com/cyberdeliaAI/ComfyUI-anima-Resolutions/actions/workflows/tests.yml/badge.svg)](https://github.com/cyberdeliaAI/ComfyUI-anima-Resolutions/actions/workflows/tests.yml)
+[![Tests](https://github.com/cyberdeliaAI/ComfyUI-Cyberdelia-Resolutions/actions/workflows/tests.yml/badge.svg)](https://github.com/cyberdeliaAI/ComfyUI-Cyberdelia-Resolutions/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-A small ComfyUI custom node pack for choosing Anima-friendly first-pass image sizes, aligning Impact Pack detailer crops, and scaling images to dimensions that are divisible by a selected multiple.
+Use the same three ComfyUI nodes across different image models to choose a starting size, align Impact Pack detailer crops, and resize images. The nodes work without loading a model or changing sampler settings.
 
-It does not load a model, change sampler settings, or generate images.
-
-## Features
-
-- **Anima Resolutions**: select a first-pass size and output `resolution`, `width`, and `height` integers
-- **Anima Detailer Align Hook**: round Impact Pack detailer sampling sizes up to a multiple, with 32 as the default
-- **Anima Image Scale By Multiple**: resize an image and snap both dimensions to a multiple
-- **Native Resize Methods**: nearest-exact, bilinear, area, bicubic, and true Lanczos through ComfyUI
+**Upgrading from Anima Resolutions?** Update your existing installation. The package ID (`comfyui-anima-resolutions`) and all three node IDs are unchanged, so saved workflows keep working.
 
 ## Nodes
 
-### Anima Resolutions
+Find all three nodes under **Cyberdelia → Resolutions**.
 
-Choose from 1024, 1280, and 1536 resolution presets with common square, portrait, landscape, and cinematic aspect ratios. This node only outputs integers and does not resize an image.
+### Cyberdelia Resolutions
 
-### Anima Detailer Align Hook
+Pick a resolution group (`1024`, `1280`, or `1536`) and a preset from the `ratio` menu. Connect `width` and `height` to the corresponding inputs on your latent node. The `resolution` output gives the group size. All three outputs are integers.
 
-Connect `detailer_hook` to the matching input on an Impact Pack detailer node, such as Detailer For Each. The hook rounds the detailer's crop sampling width and height up to the selected alignment. Use `32` for Anima.
+For example, choose `1024` and `896x1120 (4:5)` for a portrait, or `1120x896 (5:4)` for landscape. Both orientations are available in all three groups.
+
+### Cyberdelia Detailer Align Hook
+
+Connect `detailer_hook` to the matching input on an Impact Pack detailer node, such as Detailer For Each. The hook rounds the crop width and height up to a multiple of 8, 16, 32 (default), or 64. Select `none` to keep the original dimensions.
 
 This node requires [ComfyUI Impact Pack](https://github.com/ltdrdata/ComfyUI-Impact-Pack). The other nodes work without Impact Pack.
 
-### Anima Image Scale By Multiple
+### Cyberdelia Image Scale By Multiple
 
 Scale an `IMAGE` by a chosen factor while keeping the resulting width and height divisible by 8, 16, 32, or 64. The node also outputs the final `width`, `height`, and actual average `applied_scale`. Set `max_long_edge` to `0` for no limit.
 
-## Recommended First-Pass Resolutions
+ComfyUI handles resizing with nearest-exact, bilinear, area, bicubic, or Lanczos (default).
 
-For most Anima workflows, start around 1 to 1.6 megapixels for the first pass. Higher resolutions can work, but they are slower and may need more VRAM.
+## Example First-Pass Resolutions
+
+These examples cover roughly 1 to 1.6 megapixels. Check your model's recommended dimensions before choosing a preset. Higher resolutions can take longer and use more VRAM.
 
 | Size | Best for | Megapixels |
 | --- | --- | --- |
 | 1024x1024 | square / general use | 1.05 MP |
+| 896x1120 | portrait (4:5) | 1.00 MP |
+| 1120x896 | landscape (5:4) | 1.00 MP |
 | 896x1344 | portrait | 1.20 MP |
 | 1024x1536 | high portrait | 1.57 MP |
 | 1344x896 | landscape | 1.20 MP |
@@ -53,19 +54,19 @@ If your workflow uses the optional 1.5x image scale, the final image will be lar
 
 ### Via ComfyUI Manager (Recommended)
 1. Open ComfyUI Manager
-2. Search for "Anima Resolutions"
+2. Search for **Cyberdelia Resolutions** or the package ID `comfyui-anima-resolutions`
 3. Click Install
 4. Restart ComfyUI
 
 ### Manual Installation
-1. Navigate to your ComfyUI custom nodes directory:
+1. Navigate to your ComfyUI custom nodes directory.
    ```bash
    cd ComfyUI/custom_nodes
    ```
 
-2. Clone this repository:
+2. Clone this repository.
    ```bash
-   git clone https://github.com/cyberdeliaAI/ComfyUI-anima-Resolutions.git
+   git clone https://github.com/cyberdeliaAI/ComfyUI-Cyberdelia-Resolutions.git
    ```
 
 3. Restart ComfyUI
@@ -75,6 +76,8 @@ If your workflow uses the optional 1.5x image scale, the final image will be lar
 
 ### 1024 Resolution
 - 1024x1024 (1:1)
+- 1120x896 (5:4)
+- 896x1120 (4:5)
 - 1152x896 (9:7)
 - 896x1152 (7:9)
 - 1152x864 (4:3)
@@ -90,6 +93,8 @@ If your workflow uses the optional 1.5x image scale, the final image will be lar
 
 ### 1280 Resolution
 - 1280x1280 (1:1)
+- 1440x1152 (5:4)
+- 1152x1440 (4:5)
 - 1440x1120 (9:7)
 - 1120x1440 (7:9)
 - 1472x1104 (4:3)
@@ -103,6 +108,8 @@ If your workflow uses the optional 1.5x image scale, the final image will be lar
 
 ### 1536 Resolution
 - 1536x1536 (1:1)
+- 1680x1344 (5:4)
+- 1344x1680 (4:5)
 - 1728x1344 (9:7)
 - 1344x1728 (7:9)
 - 1728x1296 (4:3)
